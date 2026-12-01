@@ -12,7 +12,7 @@ import { AlumnosService } from './alumnos.service';
 import { CreateAlumnosDto } from './dto/create-alumnos.dto';
 import { UpdateAlumnoDto } from './dto/update-alumnos.dto';
 
-@Controller('alumno')
+@Controller('alumnos')
 export class AlumnosController {
   constructor(private readonly alumnosService: AlumnosService) {}
 
