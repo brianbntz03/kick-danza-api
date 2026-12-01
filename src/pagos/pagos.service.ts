@@ -4,7 +4,8 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { CreatePagoDto } from './dto/create-pagos.dto';
-import { Pagos, TipoPago } from './entity/pagos.entity';
+import { ActualizarEstadoDto } from './dto/actualizar-estado.dto';
+import { Pagos, TipoPago, EstadoPago } from './entity/pagos.entity';
 import { Alumnos } from 'src/alumnos/entity/alumnos.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { NombreClase } from 'src/nombre-clase/entity/nombre-clase.entity';
@@ -59,6 +60,7 @@ export class PagosService {
         alumno,
         tipo: TipoPago.MENSUAL,
         fechaPago: fecha,
+        estado: dto.estado ?? EstadoPago.PENDIENTE,
       });
 
       return await this.pagoRepo.save(pago);
@@ -98,12 +100,45 @@ export class PagosService {
         clase,
         tipo: TipoPago.CLASE,
         fechaPago: fecha,
+        estado: dto.estado ?? EstadoPago.PENDIENTE,
       });
 
       return await this.pagoRepo.save(pago);
     }
 
     throw new BadRequestException('Tipo de pago inválido');
+  }
+
+  async actualizarEstado(id: number, dto: ActualizarEstadoDto) {
+    const pago = await this.pagoRepo.findOne({ where: { id } });
+
+    if (!pago) {
+      throw new NotFoundException(`Pago #${id} no encontrado`);
+    }
+
+    if (dto.status) {
+      pago.estado = dto.status;
+    }
+
+    if (dto.tipo) {
+      pago.tipo = dto.tipo;
+    }
+
+    if (dto.fechaActualizacion) {
+      pago.fechaPago = new Date(dto.fechaActualizacion);
+    }
+
+    return await this.pagoRepo.save(pago);
+  }
+
+  async eliminarPago(id: number) {
+    const pago = await this.pagoRepo.findOneBy({ id });
+
+    if (!pago) {
+      throw new NotFoundException('Pago no encontrado');
+    }
+
+    return await this.pagoRepo.delete(id);
   }
 
   async getPagos() {

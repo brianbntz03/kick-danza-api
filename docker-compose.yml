@@ -1,4 +1,3 @@
-
 version: '3.8'
 
 services:
@@ -13,6 +12,22 @@ services:
       - "5434:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  api:
+    build: .
+    container_name: kick-danza-api
+    depends_on:
+      - postgresql
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_HOST=postgresql
+      - DATABASE_PORT=5432
+      - DATABASE_USER=fast
+      - DATABASE_PASSWORD=fast123
+      - DATABASE_NAME=mydb
+      - DATABASE_SYNCHRONIZE=true
     restart: unless-stopped
 
 volumes:

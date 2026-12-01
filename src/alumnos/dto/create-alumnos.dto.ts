@@ -17,12 +17,12 @@ export class CreateAlumnosDto {
   @IsString()
   telefono?: string;
 
-  @ApiPropertyOptional({ type: String, format: 'date'})
+  @ApiPropertyOptional({ type: String, format: 'date' })
   @IsOptional()
   @IsDateString()
   fechaNacimiento?: string;
 
-  @ApiPropertyOptional({ type: String, format: 'date'})
+  @ApiPropertyOptional({ type: String, format: 'date' })
   @IsOptional()
   @IsDateString()
   fechaInscripcion?: string;

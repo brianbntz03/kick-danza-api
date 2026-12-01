@@ -7,6 +7,12 @@ export enum TipoPago {
   CLASE = 'CLASE',
 }
 
+export enum EstadoPago {
+  PENDIENTE = 'PENDIENTE',
+  PARCIAL = 'PARCIAL',
+  PAGADO = 'PAGADO',
+}
+
 @Entity()
 export class Pagos {
   @PrimaryGeneratedColumn()
@@ -20,6 +26,9 @@ export class Pagos {
     enum: TipoPago,
   })
   tipo: TipoPago;
+
+  @Column({ type: 'enum', enum: EstadoPago, default: EstadoPago.PENDIENTE })
+  estado: EstadoPago;
 
   @Column({ type: 'date', default: () => 'CURRENT_DATE' })
   fechaPago: Date;

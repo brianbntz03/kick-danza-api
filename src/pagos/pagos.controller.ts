@@ -1,6 +1,15 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Post,
+  Param,
+  Patch,
+} from '@nestjs/common';
 import { PagosService } from './pagos.service';
 import { CreatePagoDto } from './dto/create-pagos.dto';
+import { ActualizarEstadoDto } from './dto/actualizar-estado.dto';
 
 @Controller('pagos')
 export class PagosController {
@@ -14,5 +23,15 @@ export class PagosController {
   @Post()
   crear(@Body() dto: CreatePagoDto) {
     return this.pagosService.crearPago(dto);
+  }
+
+  @Patch(':id')
+  actualizarEstado(@Param('id') id: number, @Body() dto: ActualizarEstadoDto) {
+    return this.pagosService.actualizarEstado(id, dto);
+  }
+
+  @Delete(':id')
+  eliminarPago(@Param('id') id: number) {
+    return this.pagosService.eliminarPago(id);
   }
 }

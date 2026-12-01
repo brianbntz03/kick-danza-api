@@ -8,7 +8,13 @@ async function bootstrap() {
 
   // Habilitar parsing de JSON globalmente
   app.enableCors({
-    origin: ['https://kick-front-pag.netlify.app/', 'http://localhost:3000'],
+    origin: [
+      'https://kick-front-pag.netlify.app/',
+      'http://localhost:3000',
+      'http://localhost:5173',
+      'http://localhost:3002',
+      'http://localhost:3004',
+    ],
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });
@@ -24,6 +30,6 @@ async function bootstrap() {
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documentFactory);
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 3004);
 }
 bootstrap();
